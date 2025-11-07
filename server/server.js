@@ -12,12 +12,15 @@ const PORT = process.env.PORT || 3001;
 app.use(cors());
 app.use(express.json());
 
-// Create nodemailer transporter
+// Create nodemailer transporter with OAuth2
 const transporter = nodemailer.createTransport({
-  service: process.env.EMAIL_SERVICE || 'gmail',
+  service: 'gmail',
   auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
+    type: 'OAuth2',
+    user: process.env.emailid,
+    clientId: process.env.ClientID,
+    clientSecret: process.env.client_secret,
+    refreshToken: process.env.refresh_token,
   },
 });
 
@@ -28,10 +31,11 @@ app.get('/api/health', (req, res) => {
 
 // Contact form endpoint
 app.post('/api/contact', async (req, res) => {
-  const { name, email, subject, message } = req.body;
+  const { name, email, message } = req.body;
+  const subject = req.body.subject || 'New Contact Form Message';
 
   // Validation
-  if (!name || !email || !subject || !message) {
+  if (!name || !email || !message) {
     return res.status(400).json({ error: 'All fields are required' });
   }
 
@@ -44,8 +48,8 @@ app.post('/api/contact', async (req, res) => {
   try {
     // Email to yourself
     const mailOptions = {
-      from: process.env.EMAIL_USER,
-      to: process.env.RECIPIENT_EMAIL || process.env.EMAIL_USER,
+      from: process.env.emailid,
+      to: process.env.emailid,
       subject: `Portfolio Contact: ${subject}`,
       html: `
         <h2>New Contact Form Submission</h2>
@@ -63,7 +67,7 @@ app.post('/api/contact', async (req, res) => {
 
     // Optional: Send confirmation email to the sender
     const confirmationMailOptions = {
-      from: process.env.EMAIL_USER,
+      from: process.env.emailid,
       to: email,
       subject: 'Thank you for contacting me',
       html: `
