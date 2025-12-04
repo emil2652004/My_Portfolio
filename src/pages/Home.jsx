@@ -253,17 +253,40 @@ const Home = () => {
             ))}
           </div>
 
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-6">
             {skills
               .filter(skill => skillFilter === 'All' || skill.category === skillFilter)
               .map((skill, index) => (
                 <div
                   key={index}
-                  className="group relative backdrop-blur-md bg-gradient-to-br from-white/10 to-white/5 hover:from-primary-500/20 hover:to-purple-500/20 rounded-full px-8 py-4 shadow-lg hover:shadow-2xl hover:shadow-primary-500/40 transition-all duration-300 border border-white/20 hover:border-primary-400 transform hover:-translate-y-1 hover:scale-105"
+                  className="group relative backdrop-blur-xl bg-gradient-to-br from-white/10 to-white/5 hover:from-cyan-500/20 hover:to-blue-500/20 rounded-2xl px-6 py-5 shadow-lg hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-300 border border-white/20 hover:border-cyan-400/50 transform hover:-translate-y-2 hover:scale-105"
                 >
-                  <h3 className="font-semibold text-base text-white group-hover:text-primary-300 transition-colors">
-                    {skill.name}
-                  </h3>
+                  <div className="flex flex-col items-center gap-3">
+                    {/* Logo */}
+                    <div className="w-12 h-12 flex items-center justify-center">
+                      <img 
+                        src={skill.icon} 
+                        alt={skill.name}
+                        className="w-full h-full object-contain filter drop-shadow-lg group-hover:drop-shadow-2xl transition-all duration-300 group-hover:scale-110"
+                        style={{
+                          filter: skill.name === 'Express.js' || skill.name === 'GitHub' 
+                            ? 'brightness(0) invert(1)' 
+                            : 'none'
+                        }}
+                      />
+                    </div>
+                    {/* Skill Name */}
+                    <h3 className="font-semibold text-sm text-white/90 group-hover:text-cyan-300 transition-colors text-center whitespace-nowrap">
+                      {skill.name}
+                    </h3>
+                  </div>
+                  
+                  {/* Hover Effect Glow */}
+                  <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                       style={{
+                         background: `radial-gradient(circle at center, ${skill.color}15 0%, transparent 70%)`
+                       }}>
+                  </div>
                 </div>
               ))}
           </div>
