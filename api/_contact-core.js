@@ -1,9 +1,50 @@
 // Shared contact-form logic, used by the Vercel function (api/contact.js) and the local Express server.
 // Files starting with "_" are not exposed as routes by Vercel.
-import nodemailer from 'nodemailer';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LIMITS = { name: 100, email: 200, message: 2000 };
+
+// Gmail HTTP API over HTTPS (port 443). SMTP is blocked on many free hosts (e.g. Render), so don't use nodemailer.
+const TIMEOUT_MS = 15000;
+const encodeHeader = (v) => `=?UTF-8?B?${Buffer.from(v, 'utf8').toString('base64')}?=`;
+
+async function getAccessToken({ ClientID, client_secret, refresh_token }) {
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: ClientID, client_secret, refresh_token, grant_type: 'refresh_token' }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.access_token) {
+    throw new Error(`token request failed: ${res.status} ${json.error || ''} ${json.error_description || ''}`);
+  }
+  return json.access_token;
+}
+
+async function sendMail(env, { to, replyTo, subject, text, html }) {
+  const boundary = `b_${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
+  const part = (type, body) =>
+    `--${boundary}\r\nContent-Type: ${type}; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${Buffer.from(body, 'utf8').toString('base64')}\r\n`;
+  const headers = [
+    `From: ${env.emailid}`,
+    `To: ${to}`,
+    replyTo && `Reply-To: ${replyTo}`,
+    `Subject: ${encodeHeader(subject)}`,
+    'MIME-Version: 1.0',
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+  ].filter(Boolean);
+  const raw = `${headers.join('\r\n')}\r\n\r\n${part('text/plain', text)}${part('text/html', html)}--${boundary}--`;
+
+  const accessToken = await getAccessToken(env);
+  const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ raw: Buffer.from(raw).toString('base64url') }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`gmail send failed: ${res.status} ${(await res.text()).slice(0, 300)}`);
+}
 
 const escapeHtml = (value) =>
   String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -49,13 +90,9 @@ export async function handleContact(input, ip = 'unknown') {
   }
 
   try {
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: { type: 'OAuth2', user: emailid, clientId: ClientID, clientSecret: client_secret, refreshToken: refresh_token },
-    });
+    const env = { emailid, ClientID, client_secret, refresh_token };
 
-    await transporter.sendMail({
-      from: emailid,
+    await sendMail(env, {
       to: emailid,
       replyTo: email,
       subject: `Portfolio contact from ${name.replace(/[\r\n]+/g, ' ')}`,
@@ -70,8 +107,7 @@ export async function handleContact(input, ip = 'unknown') {
 
     // The old auto-reply let anyone make your Gmail send mail to any address, so it is opt-in.
     if (process.env.CONTACT_AUTOREPLY === 'true') {
-      await transporter.sendMail({
-        from: emailid,
+      await sendMail(env, {
         to: email,
         subject: 'Thank you for contacting me',
         html: `<p>Hi ${escapeHtml(name)},</p><p>I've received your message and will get back to you as soon as possible.</p><p>Best regards,<br>Emil Baiju</p>`,
