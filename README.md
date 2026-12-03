@@ -213,10 +213,12 @@ This project is open source and available under the [MIT License](LICENSE).
 
 Made with ❤️ by Emil Baiju | © 2025 All rights reserved
 
-## 🚀 Deploying to Vercel
+## 🚀 Deployment
 
-1. Import the repo in Vercel (framework preset: Vite — `vercel.json` already sets build/output/headers).
-2. Project Settings → Environment Variables: `emailid`, `ClientID`, `client_secret`, `refresh_token` (see `.env.example`).
-3. Optional: `VITE_SITE_URL=https://your-domain.com` so canonical/OG URLs, `robots.txt` and `sitemap.xml` use your custom
-   domain (otherwise Vercel's production domain is used automatically).
-4. Deploy. The contact form is served by `api/contact.js` (serverless function).
+**Frontend (Vercel):** import the repo (framework preset: Vite — `vercel.json` sets build/output/headers).
+Set `VITE_API_URL` to the backend URL (no trailing slash). Optional: `VITE_SITE_URL=https://your-domain.com` for canonical/OG URLs,
+`robots.txt` and `sitemap.xml`.
+
+**Contact backend (Render):** `render.yaml` defines the web service (`npm start` runs `server/server.js`). Set `emailid`,
+`ClientID`, `client_secret`, `refresh_token` (Gmail OAuth, see `.env.example`) and `ALLOWED_ORIGINS` (your site URL).
+Mail is sent through the Gmail HTTP API because SMTP is blocked on Render's free tier.

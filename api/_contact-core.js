@@ -1,4 +1,4 @@
-// Shared contact-form logic, used by the Vercel function (api/contact.js) and the local Express server.
+// Contact-form logic, used by the Express server (server/server.js), which is hosted on Render.
 // Files starting with "_" are not exposed as routes by Vercel.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

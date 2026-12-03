@@ -33,7 +33,7 @@ export default [
     },
   },
   {
-    // Node-side code: the Vercel function and the local contact server
+    // Node-side code: the contact server (server/server.js)
     files: ['api/**/*.js', 'server/**/*.js', 'vite.config.js', 'tailwind.config.js', 'postcss.config.js'],
     languageOptions: { globals: globals.node },
   },
