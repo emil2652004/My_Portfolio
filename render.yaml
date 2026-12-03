@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: portfolio-contact-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: emailid
+        sync: false
+      - key: ClientID
+        sync: false
+      - key: client_secret
+        sync: false
+      - key: refresh_token
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
