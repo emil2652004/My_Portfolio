@@ -98,11 +98,18 @@ export async function handleContact(input, ip = 'unknown') {
       subject: `Portfolio contact from ${name.replace(/[\r\n]+/g, ' ')}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
       html: `
-        <h2>New portfolio message</h2>
-        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Message:</strong></p>
-        <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`,
+<div style="background:#f3f4f6;padding:24px;font-family:Segoe UI,Arial,sans-serif;">
+  <table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e5e7eb;">
+    <tr><td style="background:#0f172a;color:#ffffff;padding:18px 24px;font-size:16px;font-weight:600;">New message from your portfolio</td></tr>
+    <tr><td style="padding:24px;color:#111827;font-size:15px;line-height:1.6;">
+      <p style="margin:0 0 4px;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:.06em;">From</p>
+      <p style="margin:0 0 16px;"><strong>${escapeHtml(name)}</strong> &lt;<a href="mailto:${escapeHtml(email)}" style="color:#2563eb;">${escapeHtml(email)}</a>&gt;</p>
+      <p style="margin:0 0 4px;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:.06em;">Message</p>
+      <div style="margin:0 0 24px;padding:14px 16px;background:#f9fafb;border-left:3px solid #2563eb;border-radius:4px;">${escapeHtml(message).replace(/\n/g, '<br>')}</div>
+      <a href="mailto:${escapeHtml(email)}?subject=${encodeURIComponent('Re: your message')}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:10px 20px;border-radius:8px;font-weight:600;">Reply to ${escapeHtml(name)}</a>
+    </td></tr>
+  </table>
+</div>`,
     });
 
     // The old auto-reply let anyone make your Gmail send mail to any address, so it is opt-in.
