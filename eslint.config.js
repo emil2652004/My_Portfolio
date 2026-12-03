@@ -23,10 +23,18 @@ export default [
     rules: {
       ...js.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
+      // JSX usage isn't tracked without eslint-plugin-react; ignore capitalised identifiers (components)
+      // (`m` is framer-motion's lazy-motion component, used as <m.li>)
+      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|m$)', argsIgnorePattern: '^[A-Z_]', caughtErrors: 'none' }],
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    // Node-side code: the Vercel function and the local contact server
+    files: ['api/**/*.js', 'server/**/*.js', 'vite.config.js', 'tailwind.config.js', 'postcss.config.js'],
+    languageOptions: { globals: globals.node },
   },
 ]

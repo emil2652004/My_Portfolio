@@ -2,6 +2,7 @@ export const projects = [
   {
     id: '1',
     slug: 'assignment-dashboard-je',
+    image: '/projects/assignment-dashboard-je.webp',
     title: 'Assignment Dashboard JE',
     description: 'A comprehensive assignment management dashboard for tracking and managing student assignments',
     fullDescription: 'A modern web application built with JavaScript for managing assignments, tracking submissions, and monitoring student progress in an educational environment.',
@@ -18,6 +19,7 @@ export const projects = [
   {
     id: '2',
     slug: 'job-portal',
+    image: '/projects/job-portal.webp',
     title: 'Job Portal',
     description: 'A full-featured job portal platform connecting employers with job seekers',
     fullDescription: 'A comprehensive job portal application built with JavaScript that facilitates job postings, applications, and connects employers with potential candidates.',
@@ -32,6 +34,21 @@ export const projects = [
     results: 'Created a seamless experience for both employers and job seekers.',
   },
   {
+    id: '5',
+    slug: 'nativegoods',
+    title: 'NativeGoods Marketplace',
+    description: 'A hyperlocal e-commerce marketplace that lets small local sellers list stores and sell handmade products online',
+    fullDescription: 'A web-based marketplace built with Django and PostgreSQL where sellers create accounts, set up stores, list products and manage inventory, while customers browse, search, add items to a cart and check out.',
+    category: 'Web Development',
+    tags: ['Django', 'E-Commerce', 'Marketplace'],
+    techStack: ['Python', 'Django', 'PostgreSQL', 'HTML', 'CSS', 'JavaScript'],
+    githubUrl: 'https://github.com/emil2652004/NativeGoods_E-com',
+    featured: false,
+    challenges: 'Giving small sellers a simple, low-cost way to sell online without technical knowledge.',
+    solutions: 'Built seller store setup, product and inventory management, search and filtering, and a simplified cart and checkout on a Django and PostgreSQL backend.',
+    results: 'A working multi-seller marketplace covering the full flow from store setup to order tracking.',
+  },
+  {
     id: '3',
     slug: 'library-management-system',
     title: 'Library Management System',
@@ -41,7 +58,7 @@ export const projects = [
     tags: ['HTML', 'JavaScript', 'Management System'],
     techStack: ['HTML', 'CSS', 'JavaScript'],
     githubUrl: 'https://github.com/emil2652004/library-management-system',
-    featured: true,
+    featured: false,
     challenges: 'Managing complex relationships between books, members, and lending transactions.',
     solutions: 'Designed an efficient data structure and implemented CRUD operations for all entities.',
     results: 'Simplified library operations and improved book tracking accuracy.',
@@ -56,7 +73,7 @@ export const projects = [
     tags: ['CSS', 'JavaScript', 'E-Commerce'],
     techStack: ['HTML', 'CSS', 'JavaScript'],
     githubUrl: 'https://github.com/emil2652004/Ecommerce',
-    featured: true,
+    featured: false,
     challenges: 'Creating a responsive and intuitive shopping experience across all devices.',
     solutions: 'Implemented modern CSS techniques and JavaScript for dynamic cart management.',
     results: 'Built a seamless shopping experience with smooth animations and transitions.',
@@ -66,6 +83,10 @@ export const projects = [
 
 export const getProjectBySlug = (slug) => {
   return projects.find(p => p.slug === slug);
+};
+
+export const getOtherProjects = () => {
+  return projects.filter(p => !p.featured);
 };
 
 export const getFeaturedProjects = () => {

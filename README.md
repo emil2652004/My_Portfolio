@@ -109,7 +109,7 @@ npm run preview
 ```
 My_Portfolio/
 ├── public/
-│   ├── background-video.mp4    # UHD background video
+│   ├── og-image.png            # 1200x630 social preview
 │   └── resume.pdf              # Downloadable CV
 ├── src/
 │   ├── components/
@@ -187,7 +187,7 @@ node server.js
 
 ## 👨‍💻 About Me
 
-I'm Emil Baiju, an IT Undergraduate and Full-Stack Developer passionate about creating exceptional digital experiences. I specialize in:
+I'm Emil Baiju, an IT Graduate and Full-Stack Developer passionate about creating exceptional digital experiences. I specialize in:
 
 - **Full-Stack Development** - MERN stack expertise
 - **Mobile Development** - Flutter applications
@@ -197,7 +197,7 @@ I'm Emil Baiju, an IT Undergraduate and Full-Stack Developer passionate about cr
 ### Achievements
 
 - 🏆 NASA Space Apps Challenge 2025 Winner
-- 💼 Backend & Android Developer Intern at Leopard Tech Labs
+- 💼 Full-Stack Developer at Leopard Tech Labs
 
 ## 📄 License
 
@@ -212,3 +212,11 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 Made with ❤️ by Emil Baiju | © 2025 All rights reserved
+
+## 🚀 Deploying to Vercel
+
+1. Import the repo in Vercel (framework preset: Vite — `vercel.json` already sets build/output/headers).
+2. Project Settings → Environment Variables: `emailid`, `ClientID`, `client_secret`, `refresh_token` (see `.env.example`).
+3. Optional: `VITE_SITE_URL=https://your-domain.com` so canonical/OG URLs, `robots.txt` and `sitemap.xml` use your custom
+   domain (otherwise Vercel's production domain is used automatically).
+4. Deploy. The contact form is served by `api/contact.js` (serverless function).
